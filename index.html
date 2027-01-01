@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b132b" />
+  <meta name="description" content="Yung Kai - Blue 감성 기반 365일 유튜브·쇼츠 1초 후킹 AI 믹싱 BGM 웹 스튜디오" />
+  <title>Blue BGM Studio · 365일 AI 믹싱 음원 플레이어</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Blue BGM Studio</h1>
+        <p class="subtitle">365일 질리지 않는 1초 후킹 BGM · 구독자 감상 & AI 스튜디오</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="offline-badge" class="pill pill-ok">● 온라인</span>
+      <div class="mode-switch" role="tablist" aria-label="화면 모드 전환">
+        <button id="btn-mode-listener" class="mode-btn active" data-mode="listener">🎧 감상 모드</button>
+        <button id="btn-mode-studio" class="mode-btn" data-mode="studio">🎛️ 스튜디오 / AI</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO PLAYER (Both Modes) -->
+    <section class="player-card glass">
+      <div class="player-top">
+        <div class="track-meta">
+          <div class="badges">
+            <span id="now-theme-badge" class="badge badge-theme">🏡 부동산 매물</span>
+            <span id="now-source-badge" class="badge badge-source">365 내장 엔진</span>
+            <span id="now-hook-badge" class="badge badge-hook">⚡ 0~1초 즉각 훅</span>
+          </div>
+          <h2 id="now-title">오늘의 Blue BGM 불러오는 중...</h2>
+          <p id="now-specs" class="specs">100 BPM · 6/8 · Key E · 순수 연주곡</p>
+        </div>
+        <button id="btn-pick-fav" class="icon-btn fav-btn" title="마음에 드는 샘플 픽(확장 후보 저장)">☆ 픽하기</button>
+      </div>
+
+      <canvas id="visualizer" width="800" height="110" aria-label="오디오 비주얼라이저"></canvas>
+
+      <div class="progress-wrap">
+        <span id="time-current">0:00</span>
+        <div class="progress-track">
+          <div id="segment-highlight" class="segment-highlight"></div>
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="time-total">1:00</span>
+      </div>
+
+      <div class="transport-bar">
+        <button id="btn-shuffle" class="ctrl-btn" title="랜덤 재생 켜기/끄기">🔀 랜덤</button>
+        <button id="btn-prev" class="ctrl-btn" title="이전 곡">⏮</button>
+        <button id="btn-play" class="play-btn" title="재생 / 일시정지">▶ 재생</button>
+        <button id="btn-next" class="ctrl-btn" title="다음 곡">⏭</button>
+        <button id="btn-today" class="ctrl-btn" title="오늘 날짜 추천곡">📅 오늘의 곡</button>
+      </div>
+
+      <!-- QUICK SEGMENT & OFFLINE ACTIONS -->
+      <div class="quick-actions">
+        <div class="seg-presets">
+          <span class="label-sm">구간 선택:</span>
+          <button class="chip active" data-seg="0,15">쇼츠 15초</button>
+          <button class="chip" data-seg="0,30">릴스 30초</button>
+          <button class="chip" data-seg="0,60">풀 60초</button>
+          <button class="chip" data-seg="15,30">중간 15~30초</button>
+        </div>
+        <div class="export-btns">
+          <button id="btn-save-offline" class="action-btn secondary">📥 구간 오프라인 저장</button>
+          <button id="btn-download-wav" class="action-btn primary">⬇ 구간 WAV 다운로드</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO & ANTIGRAVITY WORKFLOW PANEL (Shown in Studio Mode) -->
+    <section id="studio-panel" class="studio-grid hidden">
+      <!-- Real-time AI Mixer -->
+      <div class="panel glass">
+        <div class="panel-head">
+          <h3>🎛️ 실시간 AI 믹서</h3>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="chk-voiceover" />
+            <span>🎙️ 내레이션 보호 EQ (말소리 비우기)</span>
+          </label>
+        </div>
+
+        <div class="slider-grid">
+          <label><span>BPM / 속도 <strong id="val-bpm">Auto</strong></span><input type="range" id="sl-bpm" min="88" max="126" value="100" /></label>
+          <label><span>리버브 공간감 <strong id="val-reverb">42%</strong></span><input type="range" id="sl-reverb" min="0" max="100" value="42" /></label>
+          <label><span>클린 일렉기타 <strong id="val-guitar">85%</strong></span><input type="range" id="sl-guitar" min="0" max="100" value="85" /></label>
+          <label><span>로즈 일렉피아노 <strong id="val-rhodes">70%</strong></span><input type="range" id="sl-rhodes" min="0" max="100" value="70" /></label>
+          <label><span>몽환 신스 패드 <strong id="val-pad">65%</strong></span><input type="range" id="sl-pad" min="0" max="100" value="65" /></label>
+          <label><span>둥근 베이스 <strong id="val-bass">75%</strong></span><input type="range" id="sl-bass" min="0" max="100" value="75" /></label>
+          <label><span>부드러운 드럼 <strong id="val-drums">65%</strong></span><input type="range" id="sl-drums" min="0" max="100" value="65" /></label>
+          <label><span>에어리 허밍/보컬 <strong id="val-vocal">60%</strong></span><input type="range" id="sl-vocal" min="0" max="100" value="60" /></label>
+        </div>
+
+        <div class="custom-seg-row">
+          <label>구간 시작(초)<input type="number" id="in-seg-start" min="0" max="175" value="0" /></label>
+          <label>구간 끝(초)<input type="number" id="in-seg-end" min="3" max="180" value="15" /></label>
+          <button id="btn-apply-seg" class="action-btn secondary">구간 적용</button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file-upload" accept="audio/*" hidden />
+          <p>📂 <strong>Google Flow에서 뽑은 MP3/WAV 파일</strong>을 여기로 끌어다 놓거나 클릭해 바로 믹싱·구간 컷팅 테스트</p>
+        </div>
+      </div>
+
+      <!-- Antigravity Workflow & Flow Prompt Expansion -->
+      <div class="panel glass">
+        <div class="panel-head">
+          <h3>🤖 안티그래비티 연동 & Flow 확장</h3>
+          <button id="btn-copy-url" class="chip">🔗 현재 믹스 URL 복사</button>
+        </div>
+
+        <p class="helper-text">안티그래비티 영상편집 워크플로에서 아래 JSON/URL 또는 <code>window.BlueBGM</code> API로 동일한 분위기·길이·시드의 BGM을 자동 생성할 수 있습니다.</p>
+        <pre id="ai-json-preview" class="code-box"></pre>
+
+        <div class="prompt-box-wrap">
+          <div class="panel-head">
+            <h4>✨ 이 곡 결로 Google Flow 확장 프롬프트</h4>
+            <button id="btn-copy-prompt" class="chip active">📋 프롬프트 복사</button>
+          </div>
+          <textarea id="flow-prompt-text" rows="4" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG & FILTER (365 Built-in + up to 1,200+ Google Flow Tracks) -->
+    <section class="catalog-section glass">
+      <div class="catalog-head">
+        <div>
+          <h3>🎵 음원 라이브러리 <span id="catalog-count" class="count-pill">365곡</span></h3>
+          <p class="helper-text">필터로 원하는 영상 주제·BPM·보컬 유무를 골라 들어보고, 마음에 드는 샘플에 <strong>☆ 픽</strong>을 눌러 확장 후보로 모으세요.</p>
+        </div>
+        <div class="catalog-tabs">
+          <button class="tab-btn active" data-tab="all">전체 곡</button>
+          <button class="tab-btn" data-tab="picks">⭐ 내 픽 (<span id="picks-count">0</span>)</button>
+          <button class="tab-btn" data-tab="offline">📥 오프라인 보관함 (<span id="offline-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="filter-bar" class="filter-bar">
+        <input type="search" id="search-input" placeholder="곡 제목, Day 번호, BPM 검색..." />
+        <select id="filter-theme">
+          <option value="all">모든 영상 주제</option>
+          <option value="realestate">🏡 부동산 매물</option>
+          <option value="daily">☁️ 일상 감성 브이로그</option>
+          <option value="promo">✨ 판매·홍보 브이로그</option>
+        </select>
+        <select id="filter-mood">
+          <option value="all">모든 분위기</option>
+          <option value="morning">상쾌한 아침</option>
+          <option value="breezy">산뜻한 오후</option>
+          <option value="golden">따뜻한 노을</option>
+          <option value="chic">세련된 시티</option>
+        </select>
+        <select id="filter-vocal">
+          <option value="all">연주곡 + 보컬 전체</option>
+          <option value="inst">순수 연주곡만</option>
+          <option value="vocal">BGM용 보컬 포함</option>
+        </select>
+        <select id="filter-bpm">
+          <option value="all">모든 BPM</option>
+          <option value="slow">92~99 BPM (여유)</option>
+          <option value="mid">100~108 BPM (표준)</option>
+          <option value="fast">109~124 BPM (경쾌)</option>
+        </select>
+      </div>
+
+      <div id="track-list" class="track-list"></div>
+
+      <div id="pagination" class="pagination">
+        <button id="btn-page-prev" class="ctrl-btn">← 이전</button>
+        <span id="page-info">1 / 1</span>
+        <button id="btn-page-next" class="ctrl-btn">다음 →</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
