@@ -1,24 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T13:04:28.153Z",
+  "generatedAt": "2027-01-01T13:32:41.790Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 10,
+  "totalExternalTracks": 4,
   "tracks": [
     {
       "id": "flow-0001",
-      "title": "Exp03 Golden Haze Ost",
-      "theme": "daily",
-      "mood": "golden",
-      "bpm": 97,
-      "meter": "6/8",
-      "key": "E",
-      "hasVocal": false,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/daily_golden_97bpm_inst_acc01_exp03-golden-haze-ost.mp3"
-    },
-    {
-      "id": "flow-0002",
       "title": "Hook1 Melodic Echoes",
       "theme": "daily",
       "mood": "golden",
@@ -31,20 +18,7 @@
       "url": "./audio/daily_golden_97bpm_inst_acc01_hook1-melodic-echoes.mp3"
     },
     {
-      "id": "flow-0003",
-      "title": "Exp01 Sunlit Eyes Falsetto",
-      "theme": "daily",
-      "mood": "golden",
-      "bpm": 97,
-      "meter": "6/8",
-      "key": "E",
-      "hasVocal": true,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/daily_golden_97bpm_vocal_acc01_exp01-sunlit-eyes-falsetto.mp3"
-    },
-    {
-      "id": "flow-0004",
+      "id": "flow-0002",
       "title": "Hook7 Golden Waves Chorus",
       "theme": "daily",
       "mood": "golden",
@@ -57,33 +31,7 @@
       "url": "./audio/daily_golden_97bpm_vocal_acc01_hook7-golden-waves-chorus.mp3"
     },
     {
-      "id": "flow-0005",
-      "title": "Exp04 Golden Hour Glow Drop",
-      "theme": "promo",
-      "mood": "chic",
-      "bpm": 108,
-      "meter": "4/4",
-      "key": "E",
-      "hasVocal": false,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/promo_chic_108bpm_inst_acc01_exp04-golden-hour-glow-drop.mp3"
-    },
-    {
-      "id": "flow-0006",
-      "title": "Exp05 Golden Light Falsetto Drop",
-      "theme": "promo",
-      "mood": "morning",
-      "bpm": 108,
-      "meter": "4/4",
-      "key": "E",
-      "hasVocal": true,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/promo_morning_108bpm_vocal_acc01_exp05-golden-light-falsetto-drop.mp3"
-    },
-    {
-      "id": "flow-0007",
+      "id": "flow-0003",
       "title": "Hook10 Golden Light Drop Chorus",
       "theme": "promo",
       "mood": "morning",
@@ -96,7 +44,7 @@
       "url": "./audio/promo_morning_108bpm_vocal_acc01_hook10-golden-light-drop-chorus.mp3"
     },
     {
-      "id": "flow-0008",
+      "id": "flow-0004",
       "title": "Hook8 Sunlit Horizon Drop",
       "theme": "realestate",
       "mood": "breezy",
@@ -107,32 +55,6 @@
       "account": "ACC01",
       "duration": 60,
       "url": "./audio/realestate_breezy_106bpm_inst_acc01_hook8-sunlit-horizon-drop.mp3"
-    },
-    {
-      "id": "flow-0009",
-      "title": "Exp06 Sunlight Floor Falsetto Drop",
-      "theme": "realestate",
-      "mood": "breezy",
-      "bpm": 106,
-      "meter": "4/4",
-      "key": "E",
-      "hasVocal": true,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/realestate_breezy_106bpm_vocal_acc01_exp06-sunlight-floor-falsetto-drop.mp3"
-    },
-    {
-      "id": "flow-0010",
-      "title": "Exp02 Morning Light Falsetto",
-      "theme": "realestate",
-      "mood": "morning",
-      "bpm": 97,
-      "meter": "6/8",
-      "key": "E",
-      "hasVocal": true,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/realestate_morning_97bpm_vocal_acc01_exp02-morning-light-falsetto.mp3"
     }
   ]
 }

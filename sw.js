@@ -1,4 +1,4 @@
-const CACHE_NAME = 'blue-bgm-studio-v13';
+const CACHE_NAME = 'blue-bgm-studio-v14';
 const APP_SHELL = [
   './',
   './index.html',
