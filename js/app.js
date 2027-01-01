@@ -203,7 +203,7 @@ function applyFilters() {
 
   state.page = 1;
   $('catalog-count').textContent = `${state.allTracks.length}곡`;
-  $('picks-count').textContent = state.picks.size;
+  $('picks-count').textContent = state.allTracks.filter((t) => state.picks.has(getTrackKey(t)) || state.picks.has(t.id)).length;
   renderTrackList();
 }
 
@@ -310,15 +310,19 @@ function getTrackKey(track) {
 }
 
 async function loadServerPicks() {
+  // Clean up legacy numeric flow-XXXX IDs from localStorage so un-starring always works cleanly
+  [...state.picks].forEach((k) => {
+    if (/^flow-\d+$/.test(k)) state.picks.delete(k);
+  });
   try {
     const res = await fetch(`./data/picks.json?t=${Date.now()}`, { cache: 'no-cache' });
     if (!res.ok) return;
     const data = await res.json();
     if (Array.isArray(data.picks)) {
       data.picks.forEach((p) => state.picks.add(p));
-      localStorage.setItem('blue_bgm_picks', JSON.stringify([...state.picks]));
     }
   } catch {}
+  localStorage.setItem('blue_bgm_picks', JSON.stringify([...state.picks]));
 }
 
 async function syncPicksToGitHub() {
@@ -366,10 +370,16 @@ async function syncPicksToGitHub() {
 
 function togglePick(trackOrId) {
   const key = typeof trackOrId === 'string' ? trackOrId : getTrackKey(trackOrId);
-  if (state.picks.has(key)) state.picks.delete(key);
-  else state.picks.add(key);
+  const id = typeof trackOrId === 'string' ? trackOrId : trackOrId.id;
+  const currentlyPicked = state.picks.has(key) || state.picks.has(id);
+  if (currentlyPicked) {
+    state.picks.delete(key);
+    state.picks.delete(id);
+  } else {
+    state.picks.add(key);
+  }
   localStorage.setItem('blue_bgm_picks', JSON.stringify([...state.picks]));
-  $('picks-count').textContent = state.picks.size;
+  $('picks-count').textContent = state.allTracks.filter((t) => state.picks.has(getTrackKey(t)) || state.picks.has(t.id)).length;
   updateNowPlayingUI();
   if (state.activeTab === 'picks') applyFilters();
   else renderTrackList();
