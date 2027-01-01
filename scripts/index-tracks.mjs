@@ -60,7 +60,7 @@ function parseFilename(filename, index) {
     theme,
     mood,
     bpm,
-    meter: theme === 'daily' ? '6/8' : '4/4',
+    meter: bpm <= 100 ? '6/8' : '4/4',
     key: 'E',
     hasVocal,
     account,
