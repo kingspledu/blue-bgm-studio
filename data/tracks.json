@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T11:58:13.848Z",
+  "generatedAt": "2027-01-01T12:03:19.474Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 7,
+  "totalExternalTracks": 8,
   "tracks": [
     {
       "id": "flow-0001",
@@ -32,6 +32,19 @@
     },
     {
       "id": "flow-0003",
+      "title": "Clean Dry Sunlit Morning",
+      "theme": "daily",
+      "mood": "morning",
+      "bpm": 98,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/daily_morning_98bpm_inst_acc01_clean-dry-sunlit-morning.mp3"
+    },
+    {
+      "id": "flow-0004",
       "title": "Chic Bloom",
       "theme": "promo",
       "mood": "chic",
@@ -44,7 +57,7 @@
       "url": "./audio/promo_chic_112bpm_inst_acc01_chic-bloom.mp3"
     },
     {
-      "id": "flow-0004",
+      "id": "flow-0005",
       "title": "Golden Light",
       "theme": "promo",
       "mood": "morning",
@@ -57,7 +70,7 @@
       "url": "./audio/promo_morning_110bpm_vocal_acc01_golden-light.mp3"
     },
     {
-      "id": "flow-0005",
+      "id": "flow-0006",
       "title": "Sunlit Terrace",
       "theme": "realestate",
       "mood": "breezy",
@@ -70,7 +83,7 @@
       "url": "./audio/realestate_breezy_102bpm_inst_acc01_sunlit-terrace.mp3"
     },
     {
-      "id": "flow-0006",
+      "id": "flow-0007",
       "title": "Sunlit Horizon",
       "theme": "realestate",
       "mood": "morning",
@@ -83,7 +96,7 @@
       "url": "./audio/realestate_morning_102bpm_inst_acc01_sunlit-horizon.mp3"
     },
     {
-      "id": "flow-0007",
+      "id": "flow-0008",
       "title": "Sig Sunlit Haven",
       "theme": "realestate",
       "mood": "morning",

@@ -442,7 +442,8 @@ export class HybridBlueAudioEngine {
 
     // Transport & A-B Segment Loop
     this.loopStart = 0;
-    this.loopEnd = 30;
+    this.loopEnd = 0; // 0 = full track
+    this.segmentMode = false; // false = full track play + auto-next, true = A-B loop
     this.duration = 60;
     this.startTimeOffset = 0;
     this.playStartCtxTime = 0;
@@ -576,14 +577,18 @@ export class HybridBlueAudioEngine {
       const arr = await res.arrayBuffer();
       this.audioBuffer = await this.ctx.decodeAudioData(arr);
       this.duration = Math.floor(this.audioBuffer.duration);
-      this.loopEnd = Math.min(30, this.duration);
+      this.loopStart = 0;
+      this.loopEnd = this.duration;
+      this.segmentMode = false;
     } else if (track.blob) {
       this.mode = 'file';
       await this.ensureContext();
       const arr = await track.blob.arrayBuffer();
       this.audioBuffer = await this.ctx.decodeAudioData(arr);
       this.duration = Math.floor(this.audioBuffer.duration);
-      this.loopEnd = Math.min(this.duration, 30);
+      this.loopStart = 0;
+      this.loopEnd = this.duration;
+      this.segmentMode = false;
     } else {
       this.mode = 'synth';
     }
@@ -624,9 +629,19 @@ export class HybridBlueAudioEngine {
       const baseBpm = this.currentTrack.bpm || 100;
       const targetBpm = this.mixer.bpmOverride || baseBpm;
       src.playbackRate.value = Math.max(0.75, Math.min(1.35, targetBpm / baseBpm));
-      src.loop = true;
-      src.loopStart = this.loopStart;
-      src.loopEnd = Math.min(this.loopEnd, this.audioBuffer.duration);
+      src.loop = this.segmentMode;
+      if (this.segmentMode) {
+        src.loopStart = this.loopStart;
+        src.loopEnd = Math.min(this.loopEnd, this.audioBuffer.duration);
+      } else {
+        src.onended = () => {
+          if (this.isPlaying && this.fileSource === src) {
+            this.isPlaying = false;
+            cancelAnimationFrame(this.rafId);
+            if (this.onEnded) this.onEnded();
+          }
+        };
+      }
       src.connect(this.nodes.fileBus);
       src.start(0, offset);
       this.fileSource = src;
@@ -658,9 +673,16 @@ export class HybridBlueAudioEngine {
     cancelAnimationFrame(this.rafId);
     const tick = () => {
       if (!this.isPlaying) return;
-      const elapsed = this.ctx.currentTime - this.playStartCtxTime;
-      const segLen = Math.max(1, this.loopEnd - this.loopStart);
-      const pos = this.loopStart + (elapsed % segLen);
+      const baseBpm = this.currentTrack?.bpm || 100;
+      const rate = this.mode === 'file' ? Math.max(0.75, Math.min(1.35, (this.mixer.bpmOverride || baseBpm) / baseBpm)) : 1;
+      const elapsed = (this.ctx.currentTime - this.playStartCtxTime) * rate;
+      let pos;
+      if (this.segmentMode) {
+        const segLen = Math.max(1, this.loopEnd - this.loopStart);
+        pos = this.loopStart + (elapsed % segLen);
+      } else {
+        pos = Math.min(this.duration, this.startTimeOffset + elapsed);
+      }
       if (this.onTimeUpdate) this.onTimeUpdate(pos, this.duration);
       this.rafId = requestAnimationFrame(tick);
     };
@@ -689,12 +711,22 @@ export class HybridBlueAudioEngine {
     if (!keepOffset) this.startTimeOffset = 0;
   }
 
-  setSegment(startSec, endSec) {
-    this.loopStart = Math.max(0, startSec);
-    this.loopEnd = Math.max(this.loopStart + 3, Math.min(endSec, this.duration));
+  setSegment(startSec, endSec, isFull = false) {
+    if (isFull) {
+      this.segmentMode = false;
+      this.loopStart = 0;
+      this.loopEnd = this.duration;
+    } else {
+      this.segmentMode = true;
+      this.loopStart = Math.max(0, startSec);
+      this.loopEnd = Math.max(this.loopStart + 3, Math.min(endSec, this.duration));
+    }
     if (this.isPlaying && this.mode === 'file' && this.fileSource) {
-      this.fileSource.loopStart = this.loopStart;
-      this.fileSource.loopEnd = Math.min(this.loopEnd, this.audioBuffer.duration);
+      this.fileSource.loop = this.segmentMode;
+      if (this.segmentMode) {
+        this.fileSource.loopStart = this.loopStart;
+        this.fileSource.loopEnd = Math.min(this.loopEnd, this.audioBuffer.duration);
+      }
     }
   }
 

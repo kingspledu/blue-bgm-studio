@@ -467,8 +467,16 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.seg-presets .chip').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
+      if (btn.dataset.seg === 'full') {
+        engine.setSegment(0, engine.duration, true);
+        updateSegmentHighlight();
+        updateAIJsonPreview();
+        if (engine.isPlaying) engine.play(0);
+        showToast('🎵 전체 완곡 재생 모드');
+        return;
+      }
       const [s, e] = btn.dataset.seg.split(',').map(Number);
-      engine.setSegment(s, e);
+      engine.setSegment(s, e, false);
       updateSegmentHighlight();
       updateAIJsonPreview();
       if (engine.isPlaying) engine.play(s);
@@ -648,6 +656,9 @@ async function init() {
   engine.onTimeUpdate = (pos, dur) => {
     $('time-current').textContent = fmtTime(pos);
     $('progress-fill').style.width = `${Math.min(100, (pos / Math.max(1, dur)) * 100)}%`;
+  };
+  engine.onEnded = () => {
+    playRelative(1);
   };
 
   state.allTracks = await loadAllTracks();
