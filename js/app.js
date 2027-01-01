@@ -426,6 +426,19 @@ function bindEvents() {
   window.addEventListener('online', updateOnlineStatus);
   window.addEventListener('offline', updateOnlineStatus);
 
+  $('btn-force-refresh')?.addEventListener('click', async () => {
+    showToast('🔄 최신 버전으로 새로고침 중...');
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    window.location.href = `${window.location.pathname}?v=${Date.now()}`;
+  });
+
   $('btn-mode-listener').addEventListener('click', () => setMode('listener'));
   $('btn-mode-studio').addEventListener('click', () => setMode('studio'));
 
