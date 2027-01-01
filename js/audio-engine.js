@@ -467,17 +467,7 @@ export class HybridBlueAudioEngine {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
       this._buildGraph(this.ctx, this.nodes);
-
-      // Connect to MediaStream -> <audio> for reliable mobile background playback
-      try {
-        this.mediaDest = this.ctx.createMediaStreamDestination();
-        this.nodes.master.connect(this.mediaDest);
-        this.bgAudioEl = new Audio();
-        this.bgAudioEl.srcObject = this.mediaDest.stream;
-        this.bgAudioEl.playsInline = true;
-      } catch {
-        // Fallback: direct destination
-      }
+      // Single clean output path (prevents double-audio slapback/reverb echo)
       this.nodes.master.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
