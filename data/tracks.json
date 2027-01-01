@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T13:32:41.790Z",
+  "generatedAt": "2027-01-01T13:49:32.352Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 4,
+  "totalExternalTracks": 6,
   "tracks": [
     {
       "id": "flow-0001",
@@ -19,6 +19,19 @@
     },
     {
       "id": "flow-0002",
+      "title": "New02 Starlight Vow Ost",
+      "theme": "daily",
+      "mood": "golden",
+      "bpm": 97,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/daily_golden_97bpm_inst_acc01_new02-starlight-vow-ost.mp3"
+    },
+    {
+      "id": "flow-0003",
       "title": "Hook7 Golden Waves Chorus",
       "theme": "daily",
       "mood": "golden",
@@ -31,7 +44,20 @@
       "url": "./audio/daily_golden_97bpm_vocal_acc01_hook7-golden-waves-chorus.mp3"
     },
     {
-      "id": "flow-0003",
+      "id": "flow-0004",
+      "title": "New01 Silver Blue Male",
+      "theme": "promo",
+      "mood": "chic",
+      "bpm": 106,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": true,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/promo_chic_106bpm_vocal_acc01_new01-silver-blue-male.mp3"
+    },
+    {
+      "id": "flow-0005",
       "title": "Hook10 Golden Light Drop Chorus",
       "theme": "promo",
       "mood": "morning",
@@ -44,7 +70,7 @@
       "url": "./audio/promo_morning_108bpm_vocal_acc01_hook10-golden-light-drop-chorus.mp3"
     },
     {
-      "id": "flow-0004",
+      "id": "flow-0006",
       "title": "Hook8 Sunlit Horizon Drop",
       "theme": "realestate",
       "mood": "breezy",

@@ -267,9 +267,38 @@ function renderTrackList() {
     return;
   }
 
-  slice.forEach((t) => {
+  // In 'all' tab: unstarred (new) tracks ALWAYS appear at the top, starred (confirmed) tracks at the bottom
+  let renderItems = slice;
+  if (state.activeTab === 'all') {
+    const newOnes = state.filtered.filter((t) => !(state.picks.has(getTrackKey(t)) || state.picks.has(t.id)));
+    const pickedOnes = state.filtered.filter((t) => state.picks.has(getTrackKey(t)) || state.picks.has(t.id));
+    const ordered = [...newOnes, ...pickedOnes];
+    renderItems = ordered.slice(start, start + PAGE_SIZE);
+  }
+
+  let shownNewHeader = false;
+  let shownPickedHeader = false;
+
+  renderItems.forEach((t) => {
     const theme = THEMES[t.theme] || { emoji: '🎵', label: '커스텀' };
     const picked = state.picks.has(getTrackKey(t)) || state.picks.has(t.id);
+
+    if (state.activeTab === 'all') {
+      if (!picked && !shownNewHeader) {
+        shownNewHeader = true;
+        const div = document.createElement('div');
+        div.className = 'list-divider';
+        div.textContent = '✨ 신규 검수 대기곡 (위에서 바로 들어보세요)';
+        container.appendChild(div);
+      } else if (picked && !shownPickedHeader) {
+        shownPickedHeader = true;
+        const div = document.createElement('div');
+        div.className = 'list-divider picked-div';
+        div.textContent = '⭐ 픽 확정 완료곡';
+        container.appendChild(div);
+      }
+    }
+
     const row = document.createElement('div');
     row.className = `track-row ${state.currentTrack?.id === t.id ? 'active' : ''}`;
     row.innerHTML = `
@@ -303,7 +332,7 @@ const PICKS_FILE_PATH = 'data/picks.json';
 function getTrackKey(track) {
   // Stable key based on filename slug so picks survive re-indexing!
   if (track.url) {
-    const m = decodeURIComponent(track.url).match(/(hook\d+[^.]+|exp\d+[^.]+)/i);
+    const m = decodeURIComponent(track.url).match(/(hook\d+[^.]+|exp\d+[^.]+|new\d+[^.]+)/i);
     if (m) return m[1].toLowerCase();
   }
   return track.id;
