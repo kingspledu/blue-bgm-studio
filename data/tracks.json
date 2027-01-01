@@ -1,7 +1,73 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T11:38:02.087Z",
+  "generatedAt": "2027-01-01T11:48:14.454Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 0,
-  "tracks": []
+  "totalExternalTracks": 5,
+  "tracks": [
+    {
+      "id": "flow-0001",
+      "title": "Golden Hour",
+      "theme": "daily",
+      "mood": "golden",
+      "bpm": 98,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/daily_golden_98bpm_inst_acc01_golden-hour.mp3"
+    },
+    {
+      "id": "flow-0002",
+      "title": "Chic Bloom",
+      "theme": "promo",
+      "mood": "chic",
+      "bpm": 112,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/promo_chic_112bpm_inst_acc01_chic-bloom.mp3"
+    },
+    {
+      "id": "flow-0003",
+      "title": "Golden Light",
+      "theme": "promo",
+      "mood": "morning",
+      "bpm": 110,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": true,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/promo_morning_110bpm_vocal_acc01_golden-light.mp3"
+    },
+    {
+      "id": "flow-0004",
+      "title": "Sunlit Terrace",
+      "theme": "realestate",
+      "mood": "breezy",
+      "bpm": 102,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/realestate_breezy_102bpm_inst_acc01_sunlit-terrace.mp3"
+    },
+    {
+      "id": "flow-0005",
+      "title": "Sunlit Horizon",
+      "theme": "realestate",
+      "mood": "morning",
+      "bpm": 102,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/realestate_morning_102bpm_inst_acc01_sunlit-horizon.mp3"
+    }
+  ]
 }

@@ -433,7 +433,9 @@ export class HybridBlueAudioEngine {
       bass: 0.75,
       drums: 0.65,
       vocal: 0.6,
-      reverbWet: 0.42,
+      reverbWet: 0.0,
+      bassBoost: 0, // -12 to +12 dB
+      airBoost: 0,  // -12 to +12 dB
       voiceoverDuck: false, // Carves 1kHz-3.8kHz for narration clarity
       bpmOverride: null,
     };
@@ -487,6 +489,17 @@ export class HybridBlueAudioEngine {
     targetNodes.master = ctx.createGain();
     targetNodes.master.gain.value = this.mixer.master;
 
+    // Mastering EQ: Low Shelf (Bass Warmth) + High Shelf (Air Shimmer) + Voiceover Notch
+    targetNodes.lowEq = ctx.createBiquadFilter();
+    targetNodes.lowEq.type = 'lowshelf';
+    targetNodes.lowEq.frequency.value = 140;
+    targetNodes.lowEq.gain.value = this.mixer.bassBoost || 0;
+
+    targetNodes.highEq = ctx.createBiquadFilter();
+    targetNodes.highEq.type = 'highshelf';
+    targetNodes.highEq.frequency.value = 8500;
+    targetNodes.highEq.gain.value = this.mixer.airBoost || 0;
+
     // Voiceover-friendly EQ (gentle notch at 2.2kHz when enabled)
     targetNodes.voEq = ctx.createBiquadFilter();
     targetNodes.voEq.type = 'peaking';
@@ -505,7 +518,7 @@ export class HybridBlueAudioEngine {
     // Stem buses
     ['guitar', 'rhodes', 'pad', 'bass', 'drums', 'vocal', 'fileBus'].forEach((name) => {
       const g = ctx.createGain();
-      g.gain.value = this.mixer[name] ?? 0.9;
+      g.gain.value = this.mixer[name] ?? 0.95;
       targetNodes[name] = g;
       g.connect(targetNodes.dryBus);
       if (name !== 'bass' && name !== 'drums') {
@@ -514,8 +527,10 @@ export class HybridBlueAudioEngine {
     });
 
     targetNodes.reverb.connect(targetNodes.reverbWet);
-    targetNodes.dryBus.connect(targetNodes.voEq);
-    targetNodes.reverbWet.connect(targetNodes.voEq);
+    targetNodes.dryBus.connect(targetNodes.lowEq);
+    targetNodes.reverbWet.connect(targetNodes.lowEq);
+    targetNodes.lowEq.connect(targetNodes.highEq);
+    targetNodes.highEq.connect(targetNodes.voEq);
 
     if (ctx === this.ctx) {
       this.analyser = ctx.createAnalyser();
@@ -538,6 +553,12 @@ export class HybridBlueAudioEngine {
     });
     if (partial.reverbWet !== undefined && this.nodes.reverbWet) {
       this.nodes.reverbWet.gain.setTargetAtTime(this.mixer.reverbWet, now, 0.03);
+    }
+    if (partial.bassBoost !== undefined && this.nodes.lowEq) {
+      this.nodes.lowEq.gain.setTargetAtTime(this.mixer.bassBoost, now, 0.03);
+    }
+    if (partial.airBoost !== undefined && this.nodes.highEq) {
+      this.nodes.highEq.gain.setTargetAtTime(this.mixer.airBoost, now, 0.03);
     }
     if (partial.voiceoverDuck !== undefined && this.nodes.voEq) {
       this.nodes.voEq.gain.setTargetAtTime(this.mixer.voiceoverDuck ? -7.5 : 0, now, 0.04);

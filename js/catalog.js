@@ -128,7 +128,6 @@ export function buildFlowPrompt({ themeId, mood, bpm, meter, hasVocal, hookStyle
 }
 
 export async function loadAllTracks() {
-  const builtIn = generate365DayCatalog();
   let external = [];
 
   try {
@@ -136,21 +135,34 @@ export async function loadAllTracks() {
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json.tracks)) {
-        external = json.tracks.map((t, idx) => ({
-          ...t,
-          id: t.id || `flow-${idx + 1}`,
-          sourceType: 'file',
-          badge: t.account ? `Flow (${t.account})` : 'Google Flow 음원',
-          moodLabel: MOODS.find((m) => m.id === t.mood)?.label || t.mood || '감성',
-        }));
+        external = json.tracks.map((t, idx) => {
+          const moodObj = MOODS.find((m) => m.id === t.mood) || MOODS[0];
+          return {
+            ...t,
+            id: t.id || `flow-${idx + 1}`,
+            sourceType: 'file',
+            badge: t.account ? `Google Flow (${t.account})` : 'Google Flow 원음',
+            moodLabel: moodObj.label,
+            prompt:
+              t.prompt ||
+              buildFlowPrompt({
+                themeId: t.theme || 'daily',
+                mood: moodObj,
+                bpm: t.bpm || 100,
+                meter: t.meter || '4/4',
+                hasVocal: !!t.hasVocal,
+                hookStyle: t.hasVocal ? 'hum' : 'riff',
+              }),
+          };
+        });
       }
     }
   } catch {
-    // Offline or no external tracks yet - seamless fallback
+    // Offline fallback handled by Service Worker cache
   }
 
-  // External Google Flow studio tracks appear first, followed by 365-day built-in tracks
-  return [...external, ...builtIn];
+  // Only real studio-quality Google Flow tracks (no fake browser synth!)
+  return external;
 }
 
 export function getTodayDayOfYear() {

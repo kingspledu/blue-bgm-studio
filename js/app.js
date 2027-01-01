@@ -515,24 +515,23 @@ function bindEvents() {
     }
   });
 
-  // Mixer sliders
+  // Mixer sliders (Real-time Mastering DSP on Google Flow Audio)
   const bindSlider = (id, key, valId, fmt) => {
-    $(id).addEventListener('input', (e) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', (e) => {
       const v = Number(e.target.value);
       $(valId).textContent = fmt(v);
       if (key === 'bpmOverride') engine.applyMixer({ bpmOverride: v });
-      else engine.applyMixer({ [key]: v / 100 });
+      else if (key === 'reverbWet') engine.applyMixer({ reverbWet: v / 100 });
+      else engine.applyMixer({ [key]: v });
       updateNowPlayingUI();
     });
   };
   bindSlider('sl-bpm', 'bpmOverride', 'val-bpm', (v) => `${v} BPM`);
   bindSlider('sl-reverb', 'reverbWet', 'val-reverb', (v) => `${v}%`);
-  bindSlider('sl-guitar', 'guitar', 'val-guitar', (v) => `${v}%`);
-  bindSlider('sl-rhodes', 'rhodes', 'val-rhodes', (v) => `${v}%`);
-  bindSlider('sl-pad', 'pad', 'val-pad', (v) => `${v}%`);
-  bindSlider('sl-bass', 'bass', 'val-bass', (v) => `${v}%`);
-  bindSlider('sl-drums', 'drums', 'val-drums', (v) => `${v}%`);
-  bindSlider('sl-vocal', 'vocal', 'val-vocal', (v) => `${v}%`);
+  bindSlider('sl-bass-eq', 'bassBoost', 'val-bass-eq', (v) => `${v > 0 ? '+' : ''}${v} dB`);
+  bindSlider('sl-air-eq', 'airBoost', 'val-air-eq', (v) => `${v > 0 ? '+' : ''}${v} dB`);
 
   $('chk-voiceover').addEventListener('change', (e) => {
     engine.applyMixer({ voiceoverDuck: e.target.checked });
