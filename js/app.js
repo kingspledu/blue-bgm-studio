@@ -86,7 +86,7 @@ function updateNowPlayingUI() {
     t.moodLabel || ''
   } · ${t.hasVocal ? 'BGM 보컬' : '순수 연주곡'}`;
 
-  const isPicked = state.picks.has(t.id);
+  const isPicked = state.picks.has(getTrackKey(t)) || state.picks.has(t.id);
   $('btn-pick-fav').textContent = isPicked ? '★ 픽됨' : '☆ 픽하기';
   $('btn-pick-fav').classList.toggle('picked', isPicked);
 
@@ -183,7 +183,7 @@ function applyFilters() {
 
   let base = state.allTracks;
   if (state.activeTab === 'picks') {
-    base = base.filter((t) => state.picks.has(t.id));
+    base = base.filter((t) => state.picks.has(getTrackKey(t)) || state.picks.has(t.id));
   }
 
   state.filtered = base.filter((t) => {
@@ -269,7 +269,7 @@ function renderTrackList() {
 
   slice.forEach((t) => {
     const theme = THEMES[t.theme] || { emoji: '🎵', label: '커스텀' };
-    const picked = state.picks.has(t.id);
+    const picked = state.picks.has(getTrackKey(t)) || state.picks.has(t.id);
     const row = document.createElement('div');
     row.className = `track-row ${state.currentTrack?.id === t.id ? 'active' : ''}`;
     row.innerHTML = `
@@ -288,7 +288,7 @@ function renderTrackList() {
     `;
     row.addEventListener('click', (e) => {
       if (e.target.classList.contains('pick-btn')) {
-        togglePick(t.id);
+        togglePick(t);
         return;
       }
       selectTrack(t, true);
@@ -297,14 +297,83 @@ function renderTrackList() {
   });
 }
 
-function togglePick(id) {
-  if (state.picks.has(id)) state.picks.delete(id);
-  else state.picks.add(id);
+const GITHUB_REPO = 'kingspledu/blue-bgm-studio';
+const PICKS_FILE_PATH = 'data/picks.json';
+
+function getTrackKey(track) {
+  // Stable key based on filename slug so picks survive re-indexing!
+  if (track.url) {
+    const m = decodeURIComponent(track.url).match(/(hook\d+[^.]+|exp\d+[^.]+)/i);
+    if (m) return m[1].toLowerCase();
+  }
+  return track.id;
+}
+
+async function loadServerPicks() {
+  try {
+    const res = await fetch(`./data/picks.json?t=${Date.now()}`, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data.picks)) {
+      data.picks.forEach((p) => state.picks.add(p));
+      localStorage.setItem('blue_bgm_picks', JSON.stringify([...state.picks]));
+    }
+  } catch {}
+}
+
+async function syncPicksToGitHub() {
+  const token = localStorage.getItem('blue_bgm_gh_token');
+  if (!token) return false;
+  try {
+    const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${PICKS_FILE_PATH}`;
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+    });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+    const bodyJson = JSON.stringify(
+      {
+        updatedAt: new Date().toISOString(),
+        picks: [...state.picks],
+      },
+      null,
+      2
+    );
+    const contentB64 = btoa(unescape(encodeURIComponent(bodyJson)));
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        message: 'Sync starred picks from Blue BGM Studio',
+        content: contentB64,
+        sha,
+      }),
+    });
+    if (putRes.ok) {
+      showToast('☁️ 별표 픽이 서버(GitHub)에 자동 저장되었습니다!');
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+function togglePick(trackOrId) {
+  const key = typeof trackOrId === 'string' ? trackOrId : getTrackKey(trackOrId);
+  if (state.picks.has(key)) state.picks.delete(key);
+  else state.picks.add(key);
   localStorage.setItem('blue_bgm_picks', JSON.stringify([...state.picks]));
   $('picks-count').textContent = state.picks.size;
   updateNowPlayingUI();
   if (state.activeTab === 'picks') applyFilters();
   else renderTrackList();
+  syncPicksToGitHub();
 }
 
 function triggerDownload(blob, filename) {
@@ -459,7 +528,31 @@ function bindEvents() {
   });
 
   $('btn-pick-fav').addEventListener('click', () => {
-    if (state.currentTrack) togglePick(state.currentTrack.id);
+    if (state.currentTrack) togglePick(state.currentTrack);
+  });
+
+  $('btn-sync-setup')?.addEventListener('click', async () => {
+    const current = localStorage.getItem('blue_bgm_gh_token') || '';
+    const token = prompt(
+      'GitHub Personal Access Token (repo 권한)을 입력하면 별표(★) 클릭 시 서버(data/picks.json)에 자동 저장되어 모든 기기에서 동기화됩니다.\n(비우고 확인 시 연동 해제)',
+      current
+    );
+    if (token === null) return;
+    if (token.trim()) {
+      localStorage.setItem('blue_bgm_gh_token', token.trim());
+      const ok = await syncPicksToGitHub();
+      if (!ok) showToast('⚠️ 토큰 확인 필요 (repo 권한이 있는 GitHub PAT)');
+    } else {
+      localStorage.removeItem('blue_bgm_gh_token');
+      showToast('서버 자동 동기화 해제됨');
+    }
+  });
+
+  $('btn-copy-picks')?.addEventListener('click', () => {
+    const pickedTracks = state.allTracks.filter((t) => state.picks.has(getTrackKey(t)) || state.picks.has(t.id));
+    const txt = pickedTracks.map((t, i) => `${i + 1}. ${t.title} (${t.bpm} BPM)`).join('\n');
+    navigator.clipboard.writeText(txt || '별표 친 곡이 없습니다.');
+    showToast(`📋 별표 친 ${pickedTracks.length}곡 목록 복사됨!`);
   });
 
   // Segment quick chips
@@ -662,6 +755,7 @@ async function init() {
   };
 
   state.allTracks = await loadAllTracks();
+  await loadServerPicks();
   await refreshOfflineList();
   applyUrlParams();
 
