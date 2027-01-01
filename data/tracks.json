@@ -1,37 +1,11 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T12:10:59.933Z",
+  "generatedAt": "2027-01-01T12:13:16.648Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 10,
+  "totalExternalTracks": 8,
   "tracks": [
     {
       "id": "flow-0001",
-      "title": "01 Sweet Nostalgia",
-      "theme": "daily",
-      "mood": "golden",
-      "bpm": 97,
-      "meter": "6/8",
-      "key": "E",
-      "hasVocal": false,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/daily_golden_97bpm_inst_acc01_01-sweet-nostalgia.mp3"
-    },
-    {
-      "id": "flow-0002",
-      "title": "02 Tender Waltz",
-      "theme": "daily",
-      "mood": "golden",
-      "bpm": 97,
-      "meter": "6/8",
-      "key": "E",
-      "hasVocal": false,
-      "account": "ACC01",
-      "duration": 60,
-      "url": "./audio/daily_golden_97bpm_inst_acc01_02-tender-waltz.mp3"
-    },
-    {
-      "id": "flow-0003",
       "title": "08 Morning Glory",
       "theme": "daily",
       "mood": "morning",
@@ -44,7 +18,7 @@
       "url": "./audio/daily_golden_97bpm_vocal_acc01_08-morning-glory.mp3"
     },
     {
-      "id": "flow-0004",
+      "id": "flow-0002",
       "title": "07 Golden Sunlight",
       "theme": "daily",
       "mood": "morning",
@@ -57,7 +31,7 @@
       "url": "./audio/daily_morning_97bpm_vocal_acc01_07-golden-sunlight.mp3"
     },
     {
-      "id": "flow-0005",
+      "id": "flow-0003",
       "title": "05 Golden Hour Chic",
       "theme": "promo",
       "mood": "chic",
@@ -70,7 +44,7 @@
       "url": "./audio/promo_chic_97bpm_inst_acc01_05-golden-hour-chic.mp3"
     },
     {
-      "id": "flow-0006",
+      "id": "flow-0004",
       "title": "06 Golden Hour Boutique",
       "theme": "promo",
       "mood": "golden",
@@ -83,7 +57,7 @@
       "url": "./audio/promo_golden_97bpm_inst_acc01_06-golden-hour-boutique.mp3"
     },
     {
-      "id": "flow-0007",
+      "id": "flow-0005",
       "title": "10 Sweet Rainbow",
       "theme": "promo",
       "mood": "morning",
@@ -96,7 +70,7 @@
       "url": "./audio/promo_morning_97bpm_vocal_acc01_10-sweet-rainbow.mp3"
     },
     {
-      "id": "flow-0008",
+      "id": "flow-0006",
       "title": "09 In The Garden",
       "theme": "realestate",
       "mood": "breezy",
@@ -109,7 +83,7 @@
       "url": "./audio/realestate_breezy_97bpm_vocal_acc01_09-in-the-garden.mp3"
     },
     {
-      "id": "flow-0009",
+      "id": "flow-0007",
       "title": "03 Sunlit Morning Dry",
       "theme": "realestate",
       "mood": "morning",
@@ -122,7 +96,7 @@
       "url": "./audio/realestate_morning_97bpm_inst_acc01_03-sunlit-morning-dry.mp3"
     },
     {
-      "id": "flow-0010",
+      "id": "flow-0008",
       "title": "04 Sunlit Dream Home",
       "theme": "realestate",
       "mood": "morning",
