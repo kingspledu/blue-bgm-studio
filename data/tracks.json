@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T12:39:01.267Z",
+  "generatedAt": "2027-01-01T12:55:59.066Z",
   "targetCapacity": 1200,
-  "totalExternalTracks": 3,
+  "totalExternalTracks": 10,
   "tracks": [
     {
       "id": "flow-0001",
@@ -19,6 +19,32 @@
     },
     {
       "id": "flow-0002",
+      "title": "Hook5 Golden Hour Ost",
+      "theme": "daily",
+      "mood": "golden",
+      "bpm": 97,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/daily_golden_97bpm_inst_acc01_hook5-golden-hour-ost.mp3"
+    },
+    {
+      "id": "flow-0003",
+      "title": "Hook7 Golden Waves Chorus",
+      "theme": "daily",
+      "mood": "golden",
+      "bpm": 97,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": true,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/daily_golden_97bpm_vocal_acc01_hook7-golden-waves-chorus.mp3"
+    },
+    {
+      "id": "flow-0004",
       "title": "Hook2 Blue Light Chorus Loop",
       "theme": "daily",
       "mood": "morning",
@@ -31,7 +57,7 @@
       "url": "./audio/daily_morning_97bpm_vocal_acc01_hook2-blue-light-chorus-loop.mp3"
     },
     {
-      "id": "flow-0003",
+      "id": "flow-0005",
       "title": "Hook3 Sunset Glow Drop",
       "theme": "promo",
       "mood": "chic",
@@ -42,6 +68,71 @@
       "account": "ACC01",
       "duration": 60,
       "url": "./audio/promo_chic_108bpm_inst_acc01_hook3-sunset-glow-drop.mp3"
+    },
+    {
+      "id": "flow-0006",
+      "title": "Hook9 Pastel Horizon Drop",
+      "theme": "promo",
+      "mood": "chic",
+      "bpm": 112,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/promo_chic_112bpm_inst_acc01_hook9-pastel-horizon-drop.mp3"
+    },
+    {
+      "id": "flow-0007",
+      "title": "Hook10 Golden Light Drop Chorus",
+      "theme": "promo",
+      "mood": "morning",
+      "bpm": 108,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": true,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/promo_morning_108bpm_vocal_acc01_hook10-golden-light-drop-chorus.mp3"
+    },
+    {
+      "id": "flow-0008",
+      "title": "Hook8 Sunlit Horizon Drop",
+      "theme": "realestate",
+      "mood": "breezy",
+      "bpm": 106,
+      "meter": "4/4",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/realestate_breezy_106bpm_inst_acc01_hook8-sunlit-horizon-drop.mp3"
+    },
+    {
+      "id": "flow-0009",
+      "title": "Hook4 Sunlit Luxury Ost",
+      "theme": "realestate",
+      "mood": "morning",
+      "bpm": 97,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": false,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/realestate_morning_97bpm_inst_acc01_hook4-sunlit-luxury-ost.mp3"
+    },
+    {
+      "id": "flow-0010",
+      "title": "Hook6 Morning Sun Chorus",
+      "theme": "realestate",
+      "mood": "morning",
+      "bpm": 97,
+      "meter": "6/8",
+      "key": "E",
+      "hasVocal": true,
+      "account": "ACC01",
+      "duration": 60,
+      "url": "./audio/realestate_morning_97bpm_vocal_acc01_hook6-morning-sun-chorus.mp3"
     }
   ]
 }
