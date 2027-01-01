@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T12:18:43.877Z",
+  "generatedAt": "2027-01-01T12:39:01.267Z",
   "targetCapacity": 1200,
   "totalExternalTracks": 3,
   "tracks": [
@@ -19,7 +19,7 @@
     },
     {
       "id": "flow-0002",
-      "title": "Hook2 Golden Light Anthem",
+      "title": "Hook2 Blue Light Chorus Loop",
       "theme": "daily",
       "mood": "morning",
       "bpm": 97,
@@ -28,7 +28,7 @@
       "hasVocal": true,
       "account": "ACC01",
       "duration": 60,
-      "url": "./audio/daily_morning_97bpm_vocal_acc01_hook2-golden-light-anthem.mp3"
+      "url": "./audio/daily_morning_97bpm_vocal_acc01_hook2-blue-light-chorus-loop.mp3"
     },
     {
       "id": "flow-0003",
